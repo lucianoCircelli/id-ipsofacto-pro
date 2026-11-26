@@ -1,0 +1,34 @@
+{
+  "services": [
+    {
+      "name": "Microsoft Intune",
+      "url": "https://intune.microsoft.com/",
+      "role": "device-management"
+    },
+    {
+      "name": "Microsoft Entra",
+      "url": "https://entra.microsoft.com/",
+      "role": "identity-and-access-management"
+    },
+    {
+      "name": "Microsoft Azure",
+      "url": "https://portal.azure.com/",
+      "role": "cloud-platform"
+    },
+    {
+      "name": "GitHub",
+      "url": "https://github.com/ipsofactoPro",
+      "role": "public-source-and-version-history"
+    },
+    {
+      "name": "Cloudflare",
+      "url": "https://dash.cloudflare.com/",
+      "role": "dns-edge-and-worker-infrastructure"
+    },
+    {
+      "name": "Resend",
+      "url": "https://resend.com/",
+      "role": "verified-email-delivery"
+    }
+  ]
+}
