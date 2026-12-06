@@ -24,6 +24,11 @@ func TestDecodeStrict(t *testing.T) {
 			wantErr: true,
 		},
 		{
+			name:    "duplicate JSON key",
+			content: `{"name":"Luciano","name":"Other"}`,
+			wantErr: true,
+		},
+		{
 			name:    "malformed JSON",
 			content: `{"name":`,
 			wantErr: true,

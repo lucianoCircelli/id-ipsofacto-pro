@@ -294,6 +294,9 @@ func decodeStrict(path string, target any) error {
 	if err != nil {
 		return fmt.Errorf("%s: %w", path, err)
 	}
+	if err := checkDuplicateKeys(data); err != nil {
+		return fmt.Errorf("%s: %w", path, err)
+	}
 
 	decoder := json.NewDecoder(bytes.NewReader(data))
 	decoder.DisallowUnknownFields()
@@ -311,6 +314,69 @@ func decodeStrict(path string, target any) error {
 
 	if !errors.Is(err, io.EOF) {
 		return fmt.Errorf("%s: trailing data: %w", path, err)
+	}
+
+	return nil
+}
+
+func checkDuplicateKeys(data []byte) error {
+	decoder := json.NewDecoder(bytes.NewReader(data))
+
+	return checkJSONValue(decoder)
+}
+
+func checkJSONValue(decoder *json.Decoder) error {
+	token, err := decoder.Token()
+	if err != nil {
+		return err
+	}
+
+	delimiter, ok := token.(json.Delim)
+	if !ok {
+		return nil
+	}
+
+	switch delimiter {
+	case '{':
+		seen := make(map[string]bool)
+
+		for decoder.More() {
+			keyToken, err := decoder.Token()
+			if err != nil {
+				return err
+			}
+
+			key, ok := keyToken.(string)
+			if !ok {
+				return fmt.Errorf("invalid JSON object key")
+			}
+
+			if seen[key] {
+				return fmt.Errorf(
+					"duplicate JSON key %q",
+					key,
+				)
+			}
+
+			seen[key] = true
+
+			if err := checkJSONValue(decoder); err != nil {
+				return err
+			}
+		}
+
+		_, err := decoder.Token()
+		return err
+
+	case '[':
+		for decoder.More() {
+			if err := checkJSONValue(decoder); err != nil {
+				return err
+			}
+		}
+
+		_, err := decoder.Token()
+		return err
 	}
 
 	return nil
