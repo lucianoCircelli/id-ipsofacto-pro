@@ -22,10 +22,10 @@ func main() {
 		runValidate()
 
 	case "build":
-		fail("build is not implemented yet")
+		runBuild()
 
 	case "verify":
-		fail("verify is not implemented yet")
+		runVerify()
 
 	default:
 		fail(fmt.Sprintf(
@@ -69,6 +69,28 @@ func runValidate() {
 		"\nValidation successful: %d documents checked.\n",
 		len(results),
 	)
+}
+
+func runBuild() {
+	manifest, err := identity.Build(".")
+	if err != nil {
+		fail("build failed: " + err.Error())
+	}
+
+	fmt.Println("Build successful")
+	fmt.Println("Source:", manifest.Source)
+	fmt.Println("Algorithm:", manifest.Digest.Algorithm)
+	fmt.Println("SHA-256:", manifest.Digest.Value)
+	fmt.Println("Manifest: manifest.json")
+}
+
+func runVerify() {
+	if err := identity.Verify("."); err != nil {
+		fail("verification failed: " + err.Error())
+	}
+
+	fmt.Println("Verification successful")
+	fmt.Println("identity.json matches manifest.json")
 }
 
 func fail(message string) {
