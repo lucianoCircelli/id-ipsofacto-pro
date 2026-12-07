@@ -1,0 +1,27 @@
+name: Ipsofacto Identity Verification
+on:
+  push:
+    branches:
+      - feature-go-idctl
+  pull_request:
+    branches:
+      - master
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    name: Go Tests and Identity Verification
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      - name: Set up Go
+        uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+          cache: true
+      - name: Run Go tests
+        run: go test -count=1 ./...
+      - name: Verify identity manifest
+        run: go run ./cmd/idctl verify
