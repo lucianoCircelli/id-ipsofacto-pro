@@ -1,0 +1,16 @@
+{
+  "id": "ipsofacto:lucianocircelli",
+  "name": "Luciano CIRCELLI",
+  "website": "https://ipsofacto.pro",
+  "github": "https://github.com/lucianocircelli",
+  "linkedin": "https://www.linkedin.com/in/luciano-circelli-185a42177",
+  "location": {
+    "locality": "Posat",
+    "region": "Fribourg",
+    "country": "CH"
+  },
+  "verification": {
+    "method": "cryptographic-signature",
+    "status": "pending"
+  }
+}
