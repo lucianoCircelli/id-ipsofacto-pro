@@ -1,0 +1,9 @@
+{
+  "schema": "ipsofacto-manifest-v1",
+  "source": "identity.json",
+  "canonicalization": "ipsofacto-json-v1",
+  "digest": {
+    "algorithm": "sha256",
+    "value": "5db88a3e36fe9f8567978109e1589dfdab77257ecb1cdd7a100c0accf1de097a"
+  }
+}
