@@ -6,6 +6,7 @@
 		],
 		"module": "preserve",
 		"moduleResolution": "bundler",
+		"resolveJsonModule": true,
 		"types": [],
 		"strict": true,
 		"noEmit": true,
